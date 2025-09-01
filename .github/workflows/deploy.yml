@@ -1,0 +1,36 @@
+name: Deploy SNC Website to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main   # Trigger workflow when code is pushed to the main branch
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: Checkout code
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Step 2: Setup Pages
+      - name: Setup Pages
+        uses: actions/configure-pages@v3
+
+      # Step 3: Upload website files
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v2
+        with:
+          path: ./   # Root folder (index.html, contact.html, etc.)
+
+      # Step 4: Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v2
+        with:
+          branch: gh-pages  # Target branch for GitHub Pages
+          folder: ./       # Root folder (index.html, contact.html, etc.)
