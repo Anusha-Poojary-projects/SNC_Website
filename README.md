@@ -1,2 +1,2 @@
 # SNC_website
-Servicenexus Website
+servicenexus Website
